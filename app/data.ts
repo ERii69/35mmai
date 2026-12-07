@@ -19,6 +19,8 @@ export type Tool = {
   shortDescription?: string;
   howToUse?: string[];
   examplePrompt?: string;
+  /** Featured in the spotlight card when this tool is in the current list. */
+  spotlight?: boolean;
 };
 
 export const rolesList = [
@@ -65,7 +67,7 @@ export const allTools: Tool[] = [
     rank: 2,
     name: "Runway Gen-4.5",
     category: "Production",
-    helps: "Pro filmmaker control surface for text/image/video gen — motion brush, camera paths, reference consistency, and native audio (dialogue/SFX) on Gen-4.5. No Gen-5 as of November 30, 2026. Gen-4.5 and Aleph 2.0 also run inside Premiere Pro and After Effects. Edit Studio can export Gen-4.5 and Aleph 2 as ProRes 4444 or a PNG sequence. App Studio, on a paid plan, can turn a workflow into a small app other people run on their own credits",
+    helps: "Pro filmmaker control surface for text/image/video gen — motion brush, camera paths, reference consistency, and native audio (dialogue/SFX) on Gen-4.5. No Gen-5 as of December 7, 2026. Gen-4.5 and Aleph 2.0 also run inside Premiere Pro and After Effects. Edit Studio can export Gen-4.5 and Aleph 2 as ProRes 4444 or a PNG sequence. App Studio, on a paid plan, can turn a workflow into a small app other people run on their own credits",
     price: "from $15/mo (Free tier available)",
     budgetFit: "hollywood",
     link: "runway.com",
@@ -84,18 +86,18 @@ export const allTools: Tool[] = [
     rank: 3,
     name: "Google Veo 3.1",
     category: "Production",
-    helps: "Veo 3.1 Lite is the cheap 720p baseline in Google Flow: 4, 6, or 8 seconds, with native audio. The longer take in the same project is Omni Flash 1.2, 3 to 15 seconds. In Flow, Veo 3.1 Fast, Veo 3.1 Quality, and Omni 1.1 leave on December 5, 2026. On Google Cloud, Veo 3.1 and Veo 3.1 Fast stay until May 4, 2027 or later. On the Gemini API, Omni 1.1 routes to Omni 1.2 on December 3. Veo Extend retired November 5. The cheap Veo 3.1 test connection shut off on October 22. If a tool on your show was calling that preview, point that call at gemini-omni-1.2-flash",
+    helps: "Veo 3.1 Lite is the cheap 720p baseline in Google Flow: 4, 6, or 8 seconds, with native audio. The longer take in the same project is Omni Flash 1.2, 3 to 15 seconds. Google's Flow help page, checked December 7, 2026, still lists Veo 3.1 Fast, Veo 3.1 Quality, and Omni 1.1, and still says those three retire on December 5. Start new work on Lite or Omni 1.2. On Google Cloud, Veo 3.1 and Veo 3.1 Fast stay until May 4, 2027 or later. On the Gemini API, Omni 1.1 routes to Omni 1.2 on December 3. Veo Extend retired November 5. The cheap Veo 3.1 test connection shut off on October 22. If a tool on your show was calling that preview, point that call at gemini-omni-1.2-flash",
     price: "via Google AI Pro / Ultra (subscription)",
     budgetFit: "both",
     link: "flow.google.com",
     roles: ["Director","DOP (Director of Photography)","Editor"],
-    shortDescription: "The cheap short clip in Flow. Fast and Quality leave Flow on December 5. A Google Cloud connection can keep Veo until May 2027",
+    shortDescription: "The cheap short clip in Flow. Google's help page, checked December 7, still lists Fast and Quality after the December 5 date. Cloud can keep Veo until May 2027",
     howToUse: [
       "Step 1: Open flow.google.com. Use Veo 3.1 Lite for a cheap 720p pass, and Omni Flash 1.2 when the take needs 3 to 15 seconds",
       "Step 2: Start from a locked still when the face and the wardrobe have to hold",
       "Step 3: Write the shot: lens, move, light, and the line or the room tone",
       "Step 4: Keep the same character and location refs across the scene",
-      "Step 5: Download and finish in CapCut, DaVinci, or Premiere. In Flow, start new work on Lite or Omni 1.2. Fast, Quality, and Omni 1.1 leave Flow December 5. A Cloud call to Veo 3.1 can stay until May 4, 2027",
+      "Step 5: Download and finish in CapCut, DaVinci, or Premiere. In Flow, start new work on Lite or Omni 1.2. Google's help page, checked December 7, still lists Fast, Quality, and Omni 1.1. A Cloud call to Veo 3.1 can stay until May 4, 2027",
     ],
     examplePrompt: "INT. diner booth, night — medium two-shot, 35mm spherical, soft practical tungsten, rain on window, quiet dialogue, slow push-in, cinematic 2.39:1",
   },
@@ -143,17 +145,17 @@ export const allTools: Tool[] = [
     rank: 5,
     name: "Kling AI 4.0",
     category: "Production",
-    helps: "Public model since October 15, 2026 — native takes up to 30 seconds, up to 15 reference assets, and up to 10 keyframes for action and camera. Since November 19 the API also finishes at 4K, and in HDR at 1080p or 4K, and it accepts 4:3 and 3:4 frames. Flash is the draft: 3 to 20 seconds at 720p, one start frame, no keyframe list. The API has been open since October 28, about 16 cents a second at 720p and about 24 cents at 1080p. HDR adds a per-second fee. Kling Image 4.0, out November 17, is the stills model, up to native 8K. The in-app video discount ended October 29. Runway’s copy of the video model stays about 20 percent cheaper through the end of November 30. From December 1, that copy uses Runway’s regular Kling rate",
+    helps: "Public model since October 15, 2026 — native takes up to 30 seconds, up to 15 reference assets, and up to 10 keyframes for action and camera. Since December 1, 2026, Kling can apply Dolby Vision to a finished video in the workflow. Since November 19 the API also finishes at 4K, and in HDR at 1080p or 4K, and it accepts 4:3 and 3:4 frames. Flash is the draft: 3 to 20 seconds at 720p, one start frame, no keyframe list. The API has been open since October 28, about 16 cents a second at 720p and about 24 cents at 1080p. HDR adds a per-second fee. Kling Image 4.0, out November 17, is the stills model, up to native 8K. The in-app video discount ended October 29. Runway’s copy of the video model uses Runway’s regular Kling rate. The about-20-percent discount ended November 30",
     price: "Subscription (free daily credits). API about 16¢/s at 720p, 24¢/s at 1080p. 4K and HDR are extra",
     budgetFit: "hollywood",
     link: "kling.ai",
     roles: ["Director","Editor"],
-    shortDescription: "The shoot model — 30-second takes, now with 4K and HDR on the API. Flash is the 20-second 720p draft",
+    shortDescription: "The shoot model — 30-second takes, 4K and HDR on the API, and Dolby Vision on a finished video. Flash is the 20-second 720p draft",
     howToUse: [
       "Step 1: Go to kling.ai and create an account",
       "Step 2: Start from an approved still when character lock matters",
       "Step 3: Attach references for face, wardrobe, and location — up to 15 assets",
-      "Step 4: Place up to 10 keyframes on full 4.0. Ask for 4K or HDR only on the keeper. Use Flash for a 20-second 720p draft",
+      "Step 4: Place up to 10 keyframes on full 4.0. Ask for 4K or HDR only on the keeper, then apply Dolby Vision if the screen can show it. Use Flash for a 20-second 720p draft",
       "Step 5: Download and cut in CapCut or Resolve. For a still, use Kling Image 4.0, up to native 8K",
     ],
     examplePrompt: "Image-to-video: woman turns toward camera in a crowded market, handheld follow, fabric and hair physics, warm late-day light, 30s",
@@ -200,14 +202,14 @@ export const allTools: Tool[] = [
     rank: 8,
     name: "Flux",
     category: "Pre-Prod",
-    helps: "Photoreal stills (Flux image family) for plates, boards, and image-to-video starters — not FLUX 3 Video clips",
-    price: "Free open weights / Pro via API platforms",
+    helps: "FLUX 3.1 Image, out December 3, 2026, is the current hosted still — about 3 seconds at 1 megapixel, up to 4K, a painted mask, and up to 10 references. List price is half off through December 17, then 25 percent off through December 31. FLUX 3 Image Klein is the local open-weights plate. This card is not FLUX 3 Video",
+    price: "API usage. Half off list through December 17, 2026, then 25 percent off through December 31",
     budgetFit: "both",
     link: "bfl.ai",
     roles: ["Production Designer","Director","Storyboard Artist"],
-    shortDescription: "Photoreal stills partner to Midjourney — use for locked plates; use FLUX 3 Video when you need motion + audio",
+    shortDescription: "Current hosted still is FLUX 3.1 Image — fast edits, masks, and up to 4K. Klein stays the local plate. Use FLUX 3 Video for motion",
     howToUse: [
-      "Step 1: Open Flux image models via BFL, fal, Replicate, or partner apps",
+      "Step 1: Open FLUX 3.1 Image in BFL Image Studio or the API. Use Klein in ComfyUI when the plate has to run on your own card",
       "Step 2: Lock a character reference before generating scene plates",
       "Step 3: Match aspect ratio to your delivery frame (e.g. 2.39:1)",
       "Step 4: Hand hero stills to FLUX 3 Video / Veo / Kling / Runway for motion",
@@ -219,7 +221,7 @@ export const allTools: Tool[] = [
     rank: 9,
     name: "Gemini Omni 1.2 Flash",
     category: "Production",
-    helps: "Google's current video model since November 5, 2026 — 3 to 15 second clips, native audio, multi-turn edits, first and last frame, and 360p through 4K in Flow, Gemini, and AI Studio. Call gemini-omni-1.2-flash. About 7 cents a second at 720p, 30 percent under Omni 1.1. In Flow, Omni 1.1 leaves on December 5, 2026. On the Gemini API it routes to Omni 1.2 on December 3. Veo Extend retired November 5; extend with Omni 1.2. Veo 3.1 preview API endpoints shut October 22",
+    helps: "Google's current video model since November 5, 2026 — 3 to 15 second clips, native audio, multi-turn edits, first and last frame, and 360p through 4K in Flow, Gemini, and AI Studio. Call gemini-omni-1.2-flash. About 7 cents a second at 720p, 30 percent under Omni 1.1. In Flow, Google's help page, checked December 7, still lists Omni 1.1 and still says it retires on December 5. On the Gemini API it routes to Omni 1.2 on December 3. Veo Extend retired November 5; extend with Omni 1.2. Veo 3.1 preview API endpoints shut October 22",
     price: "via Google AI Plus / Pro / Ultra (Flow + Gemini); API about 7¢/s at 720p",
     budgetFit: "both",
     link: "aistudio.google.com",
@@ -447,17 +449,17 @@ export const allTools: Tool[] = [
   },
   {
     rank: 19,
-    name: "Ideogram 4.5",
+    name: "Ideogram 4.6",
     category: "Pre-Prod",
-    helps: "Ideogram 4.5 (October 1, 2026) — image generation with reliable text-in-image for title cards, posters, signage, and pitch decks",
-    price: "Free tier / paid plans",
+    helps: "Ideogram 4.6 (November 19, 2026) — precise edits on an existing frame, native output up to 4K, and readable text for title cards, posters, and signage. Generate accepts up to five reference images. 4.5 is still there for an older workflow",
+    price: "Free tier / paid plans. API from about 1 cent an image at the lowest 2K setting",
     budgetFit: "indie",
     link: "ideogram.ai",
     roles: ["Production Designer","Director","Producer / Line Producer"],
-    shortDescription: "Ideogram 4.5 — poster and title-card stills when readable typography matters",
+    shortDescription: "Current Ideogram still — precise edits and native 4K type. 4.5 remains if a workflow already uses it",
     howToUse: [
       "Step 1: Create an Ideogram account",
-      "Step 2: Prompt with exact title text in quotes",
+      "Step 2: Prompt with exact title text in quotes, or describe one change on a plate you already have",
       "Step 3: Generate poster / title card variants",
       "Step 4: Export for festival packets and social",
       "Step 5: Keep a no-text plate version for video gen if needed",
@@ -488,7 +490,7 @@ export const allTools: Tool[] = [
     rank: 21,
     name: "Higgsfield Cinema Studio",
     category: "Production",
-    helps: "Cinema Studio 4.0 (August 12, 2026, on Seedance 2.5) — camera, lens, and palette controls plus a hub for Veo, Omni Flash, Kling, Seedance, Wan 3.0, Hailuo, and FLUX 3 Video. Not a single model. Studio shots run about 30s. A separate path, using GPT-6 Astra, is producing pieces over 10 minutes (OpenAI, October 13, 2026), with a stated path toward voice-to-video. On November 1, Listen to Meh, from Purga Studio in Argentina, won the $500,000 first prize in Higgsfield’s own festival. The rules required the whole film inside Cinema Studio. Short Drama, in beta since November 23, turns a formatted script into a series in the same hub",
+    helps: "Cinema Studio 4.0 (August 12, 2026, on Seedance 2.5) — camera, lens, and palette controls plus a hub for Veo, Omni Flash, Kling, Seedance, Wan 3.0, Hailuo, FLUX 3 Video, and MAGI-2. Not a single model. Studio shots run about 30s. A separate path, using GPT-6 Astra, is producing pieces over 10 minutes (OpenAI, October 13, 2026), with a stated path toward voice-to-video. On November 1, Listen to Meh, from Purga Studio in Argentina, won the $500,000 first prize in Higgsfield’s own festival. The rules required the whole film inside Cinema Studio. Short Drama, in beta since November 23, turns a formatted script into a series in the same hub",
     price: "from $9/mo (Free tier available)",
     budgetFit: "both",
     link: "higgsfield.ai",
@@ -498,7 +500,7 @@ export const allTools: Tool[] = [
     howToUse: [
       "Step 1: Go to higgsfield.ai and create a free account",
       "Step 2: Open Cinema Studio 4.0, or the model hub if the shot needs Veo, Omni, Kling, or Wan",
-      "Step 3: Lock camera profile (ARRI Alexa, RED, etc.) and lens, or pick Veo / Omni Flash / Kling / Seedance / Wan 3.0 / Hailuo / FLUX 3 Video per shot",
+      "Step 3: Lock camera profile (ARRI Alexa, RED, etc.) and lens, or pick Veo / Omni Flash / Kling / Seedance / Wan 3.0 / Hailuo / FLUX 3 Video / MAGI-2 per shot",
       "Step 4: Use Soul ID / references when character lock matters",
       "Step 5: Export the clip and import into your editor",
     ],
@@ -968,7 +970,7 @@ export const allTools: Tool[] = [
     rank: 42,
     name: "HeyGen",
     category: "Post-Prod",
-    helps: "AI avatars, lip-sync translation, and talking-head video for pickups, explainers, and multilingual marketing without a reshoot. HeyGen Video 1 is a separate clip that showed up on the blind taste test. This card is the avatar and the dub",
+    helps: "Avatar 6, out November 17, 2026, is the current talking avatar: one photo, length follows the audio, up to 2K on higher plans. The same account does lip-sync translation for pickups, explainers, and multilingual marketing. HeyGen Video 1 is a separate clip that showed up on the blind taste test. This card is the avatar and the dub",
     price: "from $24/mo (Free trial)",
     budgetFit: "both",
     link: "heygen.com",
@@ -1543,7 +1545,7 @@ export const allTools: Tool[] = [
     rank: 22,
     name: "Google Flow",
     category: "Production",
-    helps: "Google's filmmaking studio for Omni Flash 1.2 and Veo 3.1 Lite — ingredients, native audio, first and last frame, conversational edits, and 4K upscale in one project (Plus/Pro/Ultra). In Flow, Omni 1.1, Veo 3.1 Fast, and Veo 3.1 Quality leave on December 5, 2026. On Google Cloud, Veo 3.1 and Veo 3.1 Fast stay until May 4, 2027 or later. On the Gemini API, Omni 1.1 routes to Omni 1.2 on December 3",
+    helps: "Google's filmmaking studio for Omni Flash 1.2 and Veo 3.1 Lite — ingredients, native audio, first and last frame, conversational edits, and 4K upscale in one project (Plus/Pro/Ultra). Google's Flow help page, checked December 7, 2026, still lists Omni 1.1, Veo 3.1 Fast, and Veo 3.1 Quality, and still says those three retire on December 5. Start new work on Lite or Omni 1.2. On Google Cloud, Veo 3.1 and Veo 3.1 Fast stay until May 4, 2027 or later. On the Gemini API, Omni 1.1 routes to Omni 1.2 on December 3",
     price: "Free 50 credits/day; Google AI Pro from ~$19.99/mo (1,000 credits); Ultra from ~$249.99/mo",
     budgetFit: "both",
     link: "flow.google.com",
@@ -1554,7 +1556,7 @@ export const allTools: Tool[] = [
       "Step 2: Create a project and set aspect ratio to match delivery",
       "Step 3: Build character and location ingredients (Nano Banana 2.1 is the current stills model)",
       "Step 4: Generate with Omni 1.2 Flash for a 3 to 15 second take, or Veo 3.1 Lite for a cheap 720p baseline",
-      "Step 5: Export clips for your NLE. In Flow, Fast and Quality leave December 5. On Google Cloud, Veo 3.1 stays until May 4, 2027. Call gemini-omni-1.2-flash. Omni 1.1 routes there on December 3",
+      "Step 5: Export clips for your NLE. In Flow, start new work on Lite or Omni 1.2. Google's help page, checked December 7, still lists Fast, Quality, and Omni 1.1. On Google Cloud, Veo 3.1 stays until May 4, 2027. Call gemini-omni-1.2-flash",
     ],
     examplePrompt: "2.39:1 night interior — detective at rain-streaked window, slow push-in, practical lamp key, native room tone and dialogue",
   },
@@ -1794,8 +1796,8 @@ export const allTools: Tool[] = [
     rank: 92,
     name: "Vidu Q4 Preview",
     category: "Production",
-    helps: "Vidu Q4 Preview, out October 7, 2026, ahead of the full Q4 — start from an image or up to 15 references, up to 16 seconds, native dialogue, and 2K or 4K in 10-bit. It does not do a prompt-only shot or a first-and-last frame. Q3 still does those. The 30 percent launch discount on image and reference jobs ends November 30, 2026. From December 1, those jobs use the regular rate",
-    price: "Free tier / paid plans. Image and reference jobs are 30% off through November 30, 2026, then the regular rate",
+    helps: "Vidu Q4 Preview, out October 7, 2026, ahead of the full Q4 — start from an image or up to 15 references, up to 16 seconds, native dialogue, and 2K or 4K in 10-bit. It does not do a prompt-only shot or a first-and-last frame. Q3 still does those. The 30 percent launch discount on image and reference jobs ended November 30, 2026. Those jobs now use the regular rate",
+    price: "Free tier / paid plans. Image and reference jobs use the regular rate. The 30 percent launch discount ended November 30, 2026",
     budgetFit: "indie",
     link: "vidu.com",
     roles: ["Director","Editor"],
@@ -1847,6 +1849,46 @@ export const allTools: Tool[] = [
     ],
     examplePrompt: "Slow push-in on a detective at a rainy diner window, practical tungsten, 10s, 16:9",
   },
+  {
+    rank: 95,
+    name: "MAGI-2",
+    category: "Production",
+    helps: "Sand.ai video model, launched November 24, 2026, and available on Higgsfield — up to 30 seconds at 1080p and 25 fps, with native audio and up to 20 references (images, video, and audio). About 8 cents a second. Open weights are promised, not released. Cinema Studio is a different control surface in the same hub",
+    price: "About 8¢/s on Higgsfield",
+    budgetFit: "both",
+    link: "higgsfield.ai",
+    roles: ["Director","DOP (Director of Photography)","Editor"],
+    shortDescription: "Sand.ai's 1080p clip with sound, up to 30 seconds, on Higgsfield. Open weights are not out",
+    howToUse: [
+      "Step 1: Open Higgsfield and select MAGI-2. This is not Cinema Studio",
+      "Step 2: Start from a prompt, or attach references for face, wardrobe, and place",
+      "Step 3: Keep the take between 4 and 30 seconds, at 1080p",
+      "Step 4: Ask for dialogue only when the mouth has to match the line",
+      "Step 5: Download and finish in CapCut, DaVinci, or Premiere",
+    ],
+    examplePrompt: "Slow push-in on a detective at a rainy diner window, practical tungsten, quiet line of dialogue, 12s, 16:9",
+  },
+  {
+    rank: 96,
+    name: "Topview Film Studio",
+    category: "Post-Prod",
+    helps: "Topview Film Studio, out November 19, 2026 — bring footage of real actors into one project, then relight it, add extras, replace a green screen, or build another camera angle from a shot you already have. The same canvas can generate the next scene from a script, a still, or a reference, and hold the face and wardrobe. Plus is $36 a month when the year is paid up front. A free trial includes a limited number of credits",
+    price: "from $36/mo billed annually (free trial with limited credits)",
+    budgetFit: "both",
+    link: "topview.ai/ai-feature-film",
+    catalogKind: "hub",
+    spotlight: true,
+    roles: ["Director","DOP (Director of Photography)","Editor"],
+    shortDescription: "Finish live-action footage in one project: relight, extras, a new angle, or the next shot with the same face",
+    howToUse: [
+      "Step 1: Open topview.ai and start a Film Studio project from the footage, a script, or a still",
+      "Step 2: Lock the actor’s face and wardrobe before you generate another shot",
+      "Step 3: Relight the plate, add extras, or replace the green screen when the set has to change",
+      "Step 4: Ask for another camera angle only on a shot you already have",
+      "Step 5: Export the keepers and finish the cut in DaVinci or Premiere",
+    ],
+    examplePrompt: "Same actress and coat, rainy diner already shot: add a second angle from the booth, warm practicals, two background extras at the counter, 16:9",
+  },
 ];
 
 /**
@@ -1876,10 +1918,14 @@ export function hasPartnerLink(tool: Tool): boolean {
  * Role spotlight: top editorial catalog rank for that role (lowest `rank`).
  * Partner tools stay labeled in the list; they no longer force the spotlight.
  */
+/** Spotlight card: a flagged tool in this set, otherwise the lowest rank. */
+export function pickSpotlightTool(tools: readonly Tool[]): Tool | null {
+  if (tools.length === 0) return null;
+  return tools.find((tool) => tool.spotlight) ?? [...tools].sort((a, b) => a.rank - b.rank)[0];
+}
+
 export function getSpotlightToolForRole(role: string): Tool | null {
-  const matches = allTools.filter((t) => t.roles.includes(role));
-  if (matches.length === 0) return null;
-  return matches.sort((a, b) => a.rank - b.rank)[0];
+  return pickSpotlightTool(allTools.filter((t) => t.roles.includes(role)));
 }
 
 /** Default line items for Budget Templates — derived from catalog so renames/prices stay in sync. */
@@ -1958,7 +2004,7 @@ export const workflowStages = [
         description: "Create visual references and shot lists.",
         tools: [6, 8, 18, 27, 90, 91],
         proTip:
-          "Build still plates in Midjourney, Flux, FLUX 3 Image Klein, Nano Banana 2.1, or Seedream 5.5 first — 2026 video tools work best from locked images, not only text. In Midjourney, V8.2 is the live-action default. Use Niji 8 only when the board is anime. Keep Seedream 5.0 Pro when the file has to be native 4K. Krea is the realtime canvas when you are still finding the frame.",
+          "Build still plates in Midjourney, FLUX 3.1 Image, FLUX 3 Image Klein, Nano Banana 2.1, or Seedream 5.5 first — 2026 video tools work best from locked images, not only text. In Midjourney, V8.2 is the live-action default. Use Niji 8 only when the board is anime. FLUX 3.1 Image is the current hosted Flux still. Klein is the local plate. Keep Seedream 5.0 Pro when the file has to be native 4K. Krea is the realtime canvas when you are still finding the frame.",
       },
       {
         step: "1.3 Casting & Talent",
@@ -2003,9 +2049,9 @@ export const workflowStages = [
       {
         step: "2.1 Shooting & Cinematic Look",
         description: "Capture or generate cinematic coverage.",
-        tools: [1, 2, 3, 5, 7, 9, 15, 17, 38, 20, 88, 89, 92, 94],
+        tools: [1, 2, 3, 5, 7, 9, 15, 17, 38, 20, 88, 89, 92, 94, 95],
         proTip:
-          "Start with Grok for speed; Omni 1.2 Flash for a 3 to 15 second take; FLUX 3 Max to try the move, then keep the shot on FLUX 3 Video, Wan 3.0, or Kling 4.0. Kling 4.0 can finish at 4K with HDR. Flash is the 20-second 720p draft. Runway Gen-4.5 for craft (web or Premiere/AE panel). No Gen-5 as of November 30. Veo 3.1 Lite in Flow for a cheap 720p pass. Fast and Quality leave Flow December 5. On Google Cloud, Veo 3.1 stays until May 4, 2027. Seedance 2.5 in Dreamina or CapCut, with the 4K API for the keeper. OpenArt when several of those models share one subscription. Vidu Q4 Preview for a talking scene from a still, up to 16 seconds. Utopai X (inside PAI) when the shoot is generated in one project. When the footage has to clear, use Marey or Firefly. Sora is closed (September 24, 2026) with no OpenAI replacement.",
+          "Start with Grok for speed; Omni 1.2 Flash for a 3 to 15 second take; FLUX 3 Max to try the move, then keep the shot on FLUX 3 Video, Wan 3.0, or Kling 4.0. Kling 4.0 can finish at 4K with HDR, and since December 1 it can apply Dolby Vision to a finished video. Flash is the 20-second 720p draft. MAGI-2, on Higgsfield, is a 1080p option up to 30 seconds with native audio. Runway Gen-4.5 for craft (web or Premiere/AE panel). No Gen-5 as of December 7. Veo 3.1 Lite in Flow for a cheap 720p pass. Google's Flow help page, checked December 7, still lists Fast and Quality after the December 5 date. On Google Cloud, Veo 3.1 stays until May 4, 2027. Seedance 2.5 in Dreamina or CapCut, with the 4K API for the keeper. OpenArt when several of those models share one subscription. Vidu Q4 Preview for a talking scene from a still, up to 16 seconds. Utopai X (inside PAI) when the shoot is generated in one project. When the footage has to clear, use Marey or Firefly. Sora is closed (September 24, 2026) with no OpenAI replacement.",
       },
       {
         step: "2.2 On-set Creative Support",
@@ -2050,8 +2096,8 @@ export const workflowStages = [
       {
         step: "3.2 Visual Effects & Enhancement",
         description: "Add VFX, clean plates, upscale.",
-        tools: [1, 2, 24, 29],
-        proTip: "Aleph 2.0 for a targeted picture change. If the clip is already in LTX, the API can lift it into HDR, cut a matte, reframe it, or upscale it to 4K or 8K. Use Topaz last, for a restore. Fix the story and the motion first.",
+        tools: [1, 2, 24, 29, 96],
+        proTip: "Aleph 2.0 for a targeted picture change. Topview Film Studio when the plate is live-action and you need a relight, extras, or another angle. If the clip is already in LTX, the API can lift it into HDR, cut a matte, reframe it, or upscale it to 4K or 8K. Use Topaz last, for a restore. Fix the story and the motion first.",
       },
       {
         step: "3.3 Sound Design & Dubbing",
@@ -2076,7 +2122,7 @@ export const workflowStages = [
         description: "Trailers, posters, social clips, behind-the-scenes.",
         tools: [10, 19, 6],
         proTip:
-          "Ideogram for readable title cards; CapCut for trailer cutdowns from your AI + live plates.",
+          "Ideogram 4.6 for readable title cards and a precise edit on a poster you already have. CapCut for trailer cutdowns from your AI + live plates.",
       },
       {
         step: "4.2 Localization & Dubbing",

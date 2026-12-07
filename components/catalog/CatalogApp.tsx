@@ -49,6 +49,7 @@ import {
   budgetLinesFromPreset,
   getCatalogKind,
   getSpotlightToolForRole,
+  pickSpotlightTool,
   getToolByRank,
   hasPartnerLink,
   parseMonthlyFromPrice,
@@ -475,14 +476,19 @@ function CatalogAppBody({
   ]);
 
   const spotlightToolForRole = useMemo(() => {
-    // Prefer the top match in the current list (search/filters), so spotlight
-    // follows what the filmmaker is browsing — e.g. "VEO" → Google Veo 3.1.
-    if (isToolListingStep && filteredTools.length > 0) {
+    // A search follows the first match, so "VEO" still spotlights Google Veo.
+    if (isToolListingStep && searchLower && filteredTools.length > 0) {
       return filteredTools[0];
+    }
+    if (isToolListingStep && selectedRole) {
+      return pickSpotlightTool(filteredTools);
+    }
+    if (isToolListingStep) {
+      return filteredTools.find((tool) => tool.spotlight) ?? null;
     }
     if (!selectedRole) return null;
     return getSpotlightToolForRole(selectedRole);
-  }, [isToolListingStep, filteredTools, selectedRole]);
+  }, [isToolListingStep, filteredTools, searchLower, selectedRole]);
 // === CURRENCY HELPERS ===
   const currencySymbol = useMemo(() => {
     switch (currency) {
@@ -1303,14 +1309,16 @@ useEffect(() => {
       </div>
 
       {/* Spotlight - Fixed + Matching Step 2 Style */}
-      {selectedRole && spotlightToolForRole && (
+      {spotlightToolForRole && (
           <div className="mb-10 md:mb-12 bg-gradient-to-br from-[#1a1a1a] to-[#111] border border-[#e11d48]/30 rounded-3xl p-5 sm:p-8">
             <div className="flex items-center gap-3 mb-4">
               <div className="px-4 py-1 bg-[#e11d48] text-white text-xs font-medium rounded-full">SPOTLIGHT</div>
               <div className="text-[#e11d48] text-sm">
-                {hasPartnerLink(spotlightToolForRole)
-                  ? `Partner pick for ${selectedRole}`
-                  : `Top pick for ${selectedRole}`}
+                {selectedRole
+                  ? hasPartnerLink(spotlightToolForRole)
+                    ? `Partner pick for ${selectedRole}`
+                    : `Top pick for ${selectedRole}`
+                  : "New in the catalog"}
               </div>
             </div>
 
@@ -1593,9 +1601,11 @@ useEffect(() => {
             <div className="flex items-center gap-3 mb-4">
               <div className="px-4 py-1 bg-[#e11d48] text-white text-xs font-medium rounded-full">SPOTLIGHT</div>
               <div className="text-[#e11d48] text-sm">
-                {hasPartnerLink(spotlightToolForRole)
-                  ? `Partner pick for ${selectedRole}`
-                  : `Top pick for ${selectedRole}`}
+                {selectedRole
+                  ? hasPartnerLink(spotlightToolForRole)
+                    ? `Partner pick for ${selectedRole}`
+                    : `Top pick for ${selectedRole}`
+                  : "New in the catalog"}
               </div>
             </div>
 

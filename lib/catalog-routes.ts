@@ -73,7 +73,8 @@ const TOOL_SLUG_ALIASES: Record<string, string> = {
   "gemini-omni-1-1-flash": "gemini-omni-1-2-flash",
   "seedream-5-0-pro": "seedream-5-5",
   "vidu-q3": "vidu-q4-preview",
-  ideogram: "ideogram-4-5",
+  ideogram: "ideogram-4-6",
+  "ideogram-4-5": "ideogram-4-6",
   "superscout-ai": "superscout-pro",
 };
 
