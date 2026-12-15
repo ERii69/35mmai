@@ -31,9 +31,9 @@ export const CLASSICAL_AI_RESOURCES: TemplateResourceGroup[] = [
       {
         id: "script-storyboard-film",
         title: "Script → storyboard → picture (overview)",
-        url: "https://mstudio.ai/blog/ai-filmmaking/script-to-storyboard-to-film-ai-workflow",
+        url: "https://mstudio.ai/features/ai-storyboard-generator",
         description:
-          "High-level phases for script-led visual planning before generation in outside apps.",
+          "M Studio’s current page for turning a script into shots and boards, then clips, in one project.",
       },
     ],
   },

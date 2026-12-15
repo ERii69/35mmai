@@ -1089,7 +1089,7 @@ useEffect(() => {
       {signedIn ? null : <HomeSubscriptionOffer />}
 
       {/* Headline - ABOVE on Desktop, BELOW on Mobile */}
-      <div className="text-center mb-4 md:mb-16 order-1 md:order-1 max-w-4xl mx-auto">
+      <div className="text-center mb-4 md:mb-16 order-1 md:order-1 min-w-0 w-full max-w-4xl mx-auto">
         <h1 className="text-3xl md:text-7xl font-bold tracking-tighter leading-none mb-3 md:mb-6">
           Cut costs.<br className="md:hidden" /> Elevate your film.
         </h1>
