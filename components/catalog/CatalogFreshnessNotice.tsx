@@ -1,47 +1,424 @@
 import type { ReactNode } from "react";
+import { BRAND_NAME } from "@/lib/brand/brand-identity";
 
 type Props = {
   className?: string;
 };
 
 /** Change this when the catalog note is rewritten. About uses the same date. */
-export const CATALOG_AS_OF_LABEL = "December 15, 2026";
+export const CATALOG_AS_OF_LABEL = "December 29, 2026";
 
 const link =
   "font-medium text-[#e11d48] underline-offset-2 hover:underline";
+const lead = "font-semibold text-[#f5f5f5]";
 
-const COMPARE = [
-  { href: "#omni-tokyo", name: "OMNI TOKYO", deadline: "December 31, 2026", fee: "Free", where: "Tokyo" },
-  { href: "#berlin", name: "Berlin", deadline: "December 31, 2026", fee: "$40 or $50", where: "Berlin" },
-  { href: "#cannes", name: "Cannes", deadline: "February 15, 2027", fee: "€30, then €60", where: "Cannes" },
-  { href: "#rain", name: "+RAIN", deadline: "February 15, 2027", fee: "Not stated", where: "Barcelona" },
-  { href: "#hkust", name: "HKUST", deadline: "February 28, 2027", fee: "Free", where: "Hong Kong" },
-  { href: "#aiffe", name: "AIFFE", deadline: "March 19, 2027", fee: "Not stated", where: "Paris" },
-  { href: "#runway", name: "Runway", deadline: "April 5, 2027", fee: "Free", where: "New York, Tokyo, Los Angeles" },
-  { href: "#seoul", name: "Seoul", deadline: "April 30, 2027", fee: "Not stated", where: "Seoul" },
-] as const;
+type Source = { href: string; label: string };
 
-function Fact({ label, children }: { label: string; children: ReactNode }) {
+type ToolNews = {
+  name: string;
+  released: string;
+  body: string;
+  sources: Source[];
+};
+
+type Festival = {
+  id: string;
+  short: string;
+  name: string;
+  deadline: string;
+  deadlineNote?: string;
+  fee: string;
+  where: string;
+  facts: [string, string][];
+  body: string;
+  rights?: string;
+  sources: Source[];
+};
+
+const TOOL_GROUPS: { title: string; tools: ToolNews[] }[] = [
+  {
+    title: "Video",
+    tools: [
+      {
+        name: "Kling 4.5 Preview",
+        released: "December 14, 2026",
+        body: "Kling’s newest video model creates a scene of up to 45 seconds, as one continuous take or several shots, with dialogue, music, and sound effects. It is now open to everyone. You can test a scene as a low-resolution 480p draft without a subscription, using your account credits, and then make a 1080p version if your account offers it. On Kling’s site, you can start from a written description, an opening image, or an opening and a closing image. Kling 4.0 remains the option for 4K.",
+        sources: [{ href: "https://kling.ai/feature/kling-4-5-preview", label: "Kling" }],
+      },
+      {
+        name: "Muse Video 2",
+        released: "December 16, 2026",
+        body: "Meta’s new model generates clips of up to 30 seconds with sound. You can continue a clip into the next shot, or edit an existing clip to change its style, its camera move, or an object in the frame. Reference images help keep characters consistent. The output is limited to 720p, so plan to upscale for a large screen. It is available in Meta’s Muse app.",
+        sources: [
+          {
+            href: "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+            label: "Meta",
+          },
+        ],
+      },
+      {
+        name: "Seedance 2.6",
+        released: "December 16, 2026",
+        body: "ByteDance says this update follows detailed instructions more closely and handles fast action better than Seedance 2.5. Clips run up to 30 seconds with sound, guided by up to 50 reference images, videos, and audio files. You can also change one moment in a clip and leave the rest alone. On Dreamina, 1080p is standard and 4K is limited to approved accounts. Seedance 2.6 Flash is a faster, cheaper version for trying out ideas.",
+        sources: [{ href: "https://dreamina.capcut.com/seedance/seedance-2-6", label: "Dreamina" }],
+      },
+      {
+        name: "PixVerse V7",
+        released: "December 15, 2026",
+        body: "A test mode in PixVerse V7 generates up to 60 seconds and 40 shots at once, with sound, at up to 2K. You can write exact times into your instructions to decide when a cut, a line of dialogue, or a music cue happens. It is available in the PixVerse web and mobile apps.",
+        sources: [{ href: "https://pixverse.ai/en/blog/pixverse-unveils-v7", label: "PixVerse" }],
+      },
+      {
+        name: "HappyWan",
+        released: "December 8, 2026",
+        body: "Alibaba’s model creates scenes of up to 45 seconds and accepts up to 70 references, including sketches that show where the camera and the actors should move. The faster HappyWan Prime version, offered through Alibaba Cloud, can deliver 4K with HDR.",
+        sources: [
+          { href: "https://www.happywan.com/", label: "HappyWan" },
+          {
+            href: "https://www.alibabacloud.com/help/en/model-studio/happywan-prime",
+            label: "HappyWan Prime",
+          },
+        ],
+      },
+      {
+        name: "Google Flow agent",
+        released: "December 15, 2026",
+        body: "The redesigned assistant in Google Flow helps you plan a shot list, generate the shots, add narration and music, and assemble a video of up to 60 seconds in one chat. Afterward, you can replace a single shot or adjust the timing of the voiceover. Early access is limited to eligible Google AI Ultra subscribers on desktop, and Google plans a wider release in early 2027.",
+        sources: [
+          {
+            href: "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+            label: "Google",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Images",
+    tools: [
+      {
+        name: "Midjourney V9",
+        released: "December 9, 2026",
+        body: "Midjourney’s new default model produces finer detail and understands longer scene descriptions. Its updated editor is better at keeping faces and characters consistent from scene to scene, and a new upscaler enlarges images to 4K. Your existing style codes and moodboards still work.",
+        sources: [{ href: "https://www.midjourney.com/updates/version-9", label: "Midjourney" }],
+      },
+      {
+        name: "Nano Banana 3",
+        released: "December 8, 2026",
+        body: "Google’s image model lets you select one object and edit it while the rest of the picture stays the same. It can also split a flat image into separate layers and create elements on a transparent background, which is useful for posters, storyboards, and compositing. Try it in the Gemini app or Google Flow.",
+        sources: [
+          {
+            href: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+            label: "Google",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Sound and music",
+    tools: [
+      {
+        name: "Eleven Dubbing v2.5 and Eleven Lipsync",
+        released: "December 15 and 17, 2026",
+        body: "ElevenLabs’ new dubbing model translates speech and singing into more than 90 languages while preserving the original performance. Eleven Lipsync then adjusts the speakers’ mouth movements to match the new audio and leaves listeners in the shot untouched. You can also use it to replace a line, as long as the new line is the same length. ElevenLabs lists handling of multiple speakers in a dub as a feature for enterprise customers.",
+        sources: [
+          { href: "https://elevenlabs.io/blog/eleven-dubbing-v2-5", label: "Dubbing v2.5" },
+          { href: "https://elevenlabs.io/blog/eleven-lipsync", label: "Lipsync" },
+        ],
+      },
+      {
+        name: "Mirelo SFX 2.1",
+        released: "December 15, 2026",
+        body: "Mirelo generates sound effects and background ambience to match your footage. This version works in stereo, so a passing car moves from one side to the other while dialogue stays in the center. It is available on Mirelo and inside Runway.",
+        sources: [{ href: "https://mirelo.ai/blog/mirelo-sfx-2-1-runway", label: "Mirelo" }],
+      },
+      {
+        name: "Suno Studio 2.1",
+        released: "December 21, 2026",
+        body: "You can now place your edit on the Suno Studio timeline and compose music against the picture. Edits can snap to individual frames. Studio 2.1 requires a Premier or Platinum plan, and video export is limited to 10 minutes at about 720p.",
+        sources: [{ href: "https://help.suno.com/en/articles/15371649", label: "Suno" }],
+      },
+      {
+        name: "Lyria 4",
+        released: "December 15, 2026",
+        body: "Google’s music model creates tracks of up to five minutes and can build on a recording of your own. You can rework one section or replace one instrument without regenerating the whole track. It is available in Google Flow Music, with an early preview in the Gemini app for eligible Ultra subscribers.",
+        sources: [
+          {
+            href: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+            label: "Google",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Finishing and 3D",
+    tools: [
+      {
+        name: "FLUX Video Upscale V2",
+        released: "December 22, 2026",
+        body: "Black Forest Labs’ upscaler raises the resolution of clips up to 60 seconds long and keeps the audio in sync. Precise mode stays close to the original. Creative mode adds more detail and can take a 480p clip to 4K in one step. It is available in FLUX Studio.",
+        sources: [{ href: "https://docs.bfl.ml/release-notes", label: "Black Forest Labs" }],
+      },
+      {
+        name: "World Labs Marble",
+        released: "Closes January 8, 2027",
+        body: "If you built 3D sets in Marble, download anything you want to keep before it shuts down. World Labs points users to Atlas, its new product.",
+        sources: [
+          { href: "https://docs.worldlabs.ai/discontinuation", label: "What to download" },
+          { href: "https://atlas.worldlabs.ai/", label: "Atlas" },
+        ],
+      },
+    ],
+  },
+];
+
+const FESTIVALS: Festival[] = [
+  {
+    id: "chroma",
+    short: "Chroma Awards",
+    name: "The Chroma Awards — Online",
+    deadline: "January 7, 2027",
+    fee: "Free",
+    where: "Online",
+    facts: [
+      ["Deadline", "January 7, 2027, at 11:45 p.m. Pacific Time"],
+      ["Winners", "Around February 11, 2027"],
+      ["Prizes", "More than $450,000 in total, including $38,000 for film and TV"],
+    ],
+    body: "This competition from ElevenLabs covers film, music videos, advertising, games, and more. Any AI tool is allowed, and earlier work qualifies if it was never entered in a past Chroma or Project Odyssey season. Your film must be posted at a public link. The official rules give January 10, 2027, as the closing date, so follow the earlier date shown on the website.",
+    rights:
+      "You keep ownership and give ElevenLabs and its sponsors a perpetual license to use and edit your entry to judge the contest and to promote the contest and their products. Opting in to distribution gives streaming partners a separate perpetual, royalty-free license.",
+    sources: [
+      { href: "https://chromaawards.com/", label: "Chroma Awards" },
+      { href: "https://chromaawards.com/terms", label: "Official rules" },
+    ],
+  },
+  {
+    id: "busan",
+    short: "Busan",
+    name: "Busan International Short Film Festival, AI Competition — South Korea",
+    deadline: "January 11, 2027",
+    fee: "€15",
+    where: "Busan",
+    facts: [
+      ["Festival dates", "April 22–27, 2027"],
+      ["Prizes", "Two awards of KRW 3,000,000 each"],
+    ],
+    body: "One of Asia’s established short film festivals is adding an AI competition. It accepts films under 30 minutes, completed since the start of 2026, that use generative AI in the script, visuals, or sound. The film itself must state that AI was used and name the tools, and you must include material showing your process. As a rule, the film should be having its Korean premiere. Apply through the form on the festival’s website.",
+    sources: [
+      { href: "https://www.bisff.org/eng/page/?pid=recruitment01", label: "BISFF submissions" },
+    ],
+  },
+  {
+    id: "berlin",
+    short: "Berlin",
+    name: "Berlin AI Film Festival — Germany",
+    deadline: "January 20, 2027",
+    deadlineNote: "Deadline extended",
+    fee: "$40 or $50",
+    where: "Berlin",
+    facts: [
+      ["Extended deadline", "January 20, 2027"],
+      ["Fee", "$40 for Full AI and Hybrid; $50 for Feature and Vertical"],
+      ["Festival dates", "February 16–17, 2027"],
+    ],
+    body: "Films of any length completed after January 1, 2024, are eligible. AI can be part of the screenplay, visuals, sound, or editing, and films about AI also qualify. Films in other languages need English subtitles.",
+    rights:
+      "You keep the copyright. The festival may screen the film and use excerpts for promotion.",
+    sources: [{ href: "https://filmfreeway.com/AIBerlin", label: "FilmFreeway" }],
+  },
+  {
+    id: "cannes",
+    short: "Cannes",
+    name: "World AI Film Festival — Cannes, France",
+    deadline: "February 15, 2027",
+    fee: "€30, then €60",
+    where: "Cannes",
+    facts: [
+      ["Fee", "€30 through January 31, 2027; €60 afterward"],
+      ["Festival dates", "April 6–7, 2027, at the Palais des Festivals"],
+    ],
+    body: "Categories include short films of 5–15 minutes, a new medium-length category of 15–29 minutes, features of more than 30 minutes, and series of at least two episodes. Filmmakers from countries with a local edition, including the United States, the United Kingdom, China, Japan, South Korea, and Brazil, must enter through that edition.",
+    sources: [
+      { href: "https://worldaifilmfestival.com/cannes-2027/", label: "WAiFF Cannes 2027" },
+      {
+        href: "https://worldaifilmfestival.com/wp-content/uploads/2026/12/WAIFF-2027-Competition-Rules.pdf",
+        label: "Official rules (PDF)",
+      },
+    ],
+  },
+  {
+    id: "rain",
+    short: "+RAIN",
+    name: "+RAIN Film Festival — Barcelona, Spain",
+    deadline: "February 15, 2027",
+    fee: "Free",
+    where: "Barcelona",
+    facts: [
+      ["Deadline", "February 15, 2027, at 11:59 p.m. GMT+1"],
+      ["Festival dates", "May 26–28, 2027"],
+      ["Prize", "€1,500 for best international film"],
+    ],
+    body: "The fifth edition welcomes films made after January 1, 2025, that use AI in a meaningful way and explore what it makes possible. Include English subtitles and describe how you used AI. Music videos, teasers, and advertisements are excluded.",
+    sources: [{ href: "https://www.upf.edu/web/rainfilmfest", label: "+RAIN Film Festival" }],
+  },
+  {
+    id: "hkust",
+    short: "HKUST",
+    name: "HKUST AI Film Festival — Hong Kong",
+    deadline: "February 28, 2027",
+    fee: "Free",
+    where: "Hong Kong",
+    facts: [
+      ["Festival dates", "May 22–23, 2027 (tentative)"],
+      ["Theme", "Pulsant"],
+      ["Prizes", "HK$30,000 shared with the music competition"],
+    ],
+    body: "The main competition accepts horizontal films longer than three minutes in any genre. A student category accepts films longer than one minute when every team member is a student.",
+    sources: [
+      {
+        href: "https://amc.hkust.edu.hk/news/call-submissions-hkust-ai-film-festival-2027-pulsant",
+        label: "HKUST call for submissions",
+      },
+    ],
+  },
+  {
+    id: "aiffe",
+    short: "AIFFE",
+    name: "AI Film Festival Europe — Paris, France",
+    deadline: "March 19, 2027",
+    deadlineNote: "Opens January 7, 2027",
+    fee: "Not stated",
+    where: "Paris",
+    facts: [
+      ["Submissions", "January 7 to March 19, 2027"],
+      ["Screening", "Mid-April 2027, venue to be announced"],
+      ["Theme", "Europe 2050"],
+    ],
+    body: "Filmmakers anywhere can enter a film of up to 15 minutes that imagines Europe’s future. AI should be the main production tool. Publish the film publicly on YouTube with #SpecialForLeCinema and a tag for @lecinemafilms, then submit the link.",
+    sources: [{ href: "https://lecinema.xyz/festivals/aiffe/", label: "AIFFE" }],
+  },
+  {
+    id: "runway",
+    short: "Runway",
+    name: "Runway AI Festival — United States and Japan",
+    deadline: "April 5, 2027",
+    fee: "Free",
+    where: "New York, Tokyo, Los Angeles",
+    facts: [
+      ["Deadline", "April 5, 2027, before noon Eastern Time"],
+      ["Screenings", "New York on June 10, 2027; Tokyo on July 2, 2027; Los Angeles to be announced"],
+      ["Grand Prix", "$50,000 plus 1,000,000 Runway credits"],
+    ],
+    body: "Enter an original film of 3–10 minutes in any genre that uses AI-generated video, along with a short description of the AI techniques you used.",
+    rights:
+      "You keep ownership and give Runway a perpetual license to show and edit the film, including for theatrical and streaming use.",
+    sources: [
+      { href: "https://aif.runway.com/", label: "Runway AI Festival" },
+      { href: "https://aif.runway.com/terms-film", label: "Official terms" },
+    ],
+  },
+  {
+    id: "seoul",
+    short: "Seoul",
+    name: "Seoul International AI Film Festival — South Korea",
+    deadline: "April 30, 2027",
+    fee: "$20",
+    where: "Seoul",
+    facts: [
+      ["Fee", "$20 per category"],
+      ["Festival dates", "May 30–31, 2027"],
+    ],
+    body: "Earlier rounds close at the end of each month from January through March. An official selection does not guarantee a screening. The jury chooses 10 films to show in person, and their directors need to attend.",
+    sources: [
+      {
+        href: "https://filmfreeway.com/SEOULINTERNATIONALAIFILMFESTIVAL",
+        label: "FilmFreeway",
+      },
+    ],
+  },
+  {
+    id: "ai-for-good",
+    short: "AI for Good",
+    name: "AI for Good Film Festival — Geneva, Switzerland",
+    deadline: "May 1, 2027",
+    deadlineNote: "Opens January 15, 2027",
+    fee: "Not stated",
+    where: "Geneva",
+    facts: [
+      ["Submissions", "January 15 to May 1, 2027"],
+      ["Screening", "June 22, 2027, at Palexpo"],
+      ["Prizes", "Finalists are invited to the AI for Good Global Summit, and winners receive a trophy"],
+    ],
+    body: "Run by the International Telecommunication Union, a United Nations agency, the festival looks for films of 1–10 minutes about how AI and technology influence the world. Films must be completed between September 1, 2026, and May 1, 2027, and AI must be central to how they were made.",
+    rights:
+      "You keep the copyright and allow the organizer to use the film, with credit, for festival promotion. If your film becomes a finalist, it cannot be fully available online before the event.",
+    sources: [
+      {
+        href: "https://aiforgood.itu.int/ai-for-good-film-festival/",
+        label: "AI for Good Film Festival",
+      },
+    ],
+  },
+];
+
+function festivalFacts(f: Festival): [string, string][] {
+  const isDeadline = ([label]: [string, string]) => /deadline|submissions/i.test(label);
+  const isFee = ([label]: [string, string]) => label === "Fee";
+  const deadline: [string, string] = f.facts.find(isDeadline) ?? ["Deadline", f.deadline];
+  const fee: [string, string] = f.facts.find(isFee) ?? ["Fee", f.fee];
+  return [deadline, fee, ...f.facts.filter((fact) => !isDeadline(fact) && !isFee(fact))];
+}
+
+function OutLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <p>
-      <span className="font-semibold text-amber-100/90">{label}:</span>{" "}
+    <a href={href} target="_blank" rel="noopener noreferrer" className={link}>
       {children}
-    </p>
+    </a>
   );
 }
 
-function Rights({ children }: { children: ReactNode }) {
+function Sources({ sources }: { sources: Source[] }) {
   return (
-    <p className="rounded-lg border border-amber-400/55 bg-amber-900/45 px-3 py-2 text-[#f5f5f5]">
-      <span className="font-semibold text-amber-200">Rights. </span>
-      {children}
-    </p>
+    <>
+      {sources.map((source, i) => (
+        <span key={source.href}>
+          {i > 0 && <span aria-hidden="true"> · </span>}
+          <OutLink href={source.href}>{source.label}</OutLink>
+        </span>
+      ))}
+    </>
+  );
+}
+
+function Disclosure({
+  show,
+  hide,
+  children,
+}: {
+  show: string;
+  hide: string;
+  children: ReactNode;
+}) {
+  return (
+    <details className="group [&:not([open])>:not(summary)]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg border border-amber-700/70 px-3 py-2 font-semibold text-amber-100 hover:bg-amber-900/30 [&::-webkit-details-marker]:hidden">
+        <span className="group-open:hidden">{show}</span>
+        <span className="hidden group-open:inline">{hide}</span>
+        <span aria-hidden="true" className="transition-transform group-open:rotate-180">
+          ▾
+        </span>
+      </summary>
+      <div className="mt-3 min-w-0 space-y-4">{children}</div>
+    </details>
   );
 }
 
 /**
  * Thin catalog chrome for time-sensitive filmmaker news.
- * December 15, 2026: open 2027 AI film festival calls.
+ * December 29, 2026: a New Year greeting, December tool releases, and 2027 festival calls.
  */
 export function CatalogFreshnessNotice({ className = "" }: Props) {
   return (
@@ -52,660 +429,157 @@ export function CatalogFreshnessNotice({ className = "" }: Props) {
         <span className="uppercase">Catalog note</span>
         <span> · {CATALOG_AS_OF_LABEL}</span>
       </p>
-      <h2 className="mt-2 text-lg font-semibold leading-snug text-[#f5f5f5]">
-        Eight AI Film Festivals Open for Submissions: Deadlines, Fees and
-        Rules for 2027
+      <h2 className="mt-2 text-xl font-semibold leading-snug text-[#f5f5f5] sm:text-2xl">
+        Happy 2027, filmmakers!
       </h2>
-      <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#d1d5db]">
+      <div className="mt-2 space-y-3 text-sm leading-relaxed text-[#d1d5db]">
         <p>
-          Eight AI film festivals are currently accepting submissions for their
-          2027 editions, with screenings planned in Tokyo, Berlin, Cannes,
-          Barcelona, Hong Kong, Paris, Seoul, and New York.
+          From all of us at {BRAND_NAME}, we wish you a year of bold ideas,
+          good collaborators, and finished films. The tools keep changing, and
+          the story is still yours to tell.
         </p>
         <p>
-          The following guide summarizes the submission requirements published
-          by each organizer, including deadlines, entry fees, eligible formats,
-          screening dates, and important terms. Information was checked against
-          the organizers’ official pages on December 15, 2026. Festival
-          requirements can change, so check the original rules and submission
-          form before entering.
+          To start the year, here are the newest AI tools for video, images,
+          and sound, followed by ten AI film festivals and competitions with
+          deadlines in 2027.
         </p>
-        <details className="group [&:not([open])>:not(summary)]:hidden">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg border border-amber-700/70 px-3 py-2 font-semibold text-amber-100 [&::-webkit-details-marker]:hidden">
-            <span className="group-open:hidden">Show deadlines, fees, and rules</span>
-            <span className="hidden group-open:inline">Hide deadlines, fees, and rules</span>
-          </summary>
-          <div className="mt-3 min-w-0 space-y-3">
-        <div className="md:hidden">
-          <p className="rounded-t-lg border border-amber-800/50 bg-amber-900/40 px-3 py-2 text-sm font-semibold text-[#f5f5f5]">
-            Deadlines, fees, and locations, earliest deadline first
-          </p>
-          <ul className="divide-y divide-amber-800/40 overflow-hidden rounded-b-lg border border-t-0 border-amber-800/50">
-            {COMPARE.map((row) => (
-              <li key={row.href} className="space-y-0.5 px-3 py-2">
-                <a href={row.href} className="font-medium text-[#f5f5f5] hover:underline">
-                  {row.name}
-                </a>
-                <p>Deadline: {row.deadline}</p>
-                <p>Fee: {row.fee}</p>
-                <p>Location: {row.where}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="hidden overflow-x-auto rounded-lg border border-amber-800/50 md:block">
-          <table className="w-full min-w-[36rem] border-collapse text-left text-[13px] leading-snug">
-            <caption className="border-b border-amber-800/50 bg-amber-900/40 px-3 py-2 text-left text-sm font-semibold text-[#f5f5f5]">
-              Deadlines, fees, and locations, earliest deadline first
-            </caption>
-            <thead>
-              <tr className="text-amber-100/90">
-                <th scope="col" className="px-3 py-2 font-semibold">
-                  Festival
-                </th>
-                <th scope="col" className="px-3 py-2 font-semibold">
-                  Deadline
-                </th>
-                <th scope="col" className="px-3 py-2 font-semibold">
-                  Fee
-                </th>
-                <th scope="col" className="px-3 py-2 font-semibold">
-                  Location
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-t border-amber-800/40">
-                <th scope="row" className="px-3 py-2 font-medium text-[#f5f5f5]">
-                  <a href="#omni-tokyo" className="hover:underline">
-                    OMNI TOKYO
-                  </a>
-                </th>
-                <td className="px-3 py-2">December 31, 2026</td>
-                <td className="px-3 py-2">Free</td>
-                <td className="px-3 py-2">Tokyo</td>
-              </tr>
-              <tr className="border-t border-amber-800/40">
-                <th scope="row" className="px-3 py-2 font-medium text-[#f5f5f5]">
-                  <a href="#berlin" className="hover:underline">
-                    Berlin
-                  </a>
-                </th>
-                <td className="px-3 py-2">December 31, 2026</td>
-                <td className="px-3 py-2">$40 or $50</td>
-                <td className="px-3 py-2">Berlin</td>
-              </tr>
-              <tr className="border-t border-amber-800/40">
-                <th scope="row" className="px-3 py-2 font-medium text-[#f5f5f5]">
-                  <a href="#cannes" className="hover:underline">
-                    Cannes
-                  </a>
-                </th>
-                <td className="px-3 py-2">February 15, 2027</td>
-                <td className="px-3 py-2">€30, then €60</td>
-                <td className="px-3 py-2">Cannes</td>
-              </tr>
-              <tr className="border-t border-amber-800/40">
-                <th scope="row" className="px-3 py-2 font-medium text-[#f5f5f5]">
-                  <a href="#rain" className="hover:underline">
-                    +RAIN
-                  </a>
-                </th>
-                <td className="px-3 py-2">February 15, 2027</td>
-                <td className="px-3 py-2">Not stated</td>
-                <td className="px-3 py-2">Barcelona</td>
-              </tr>
-              <tr className="border-t border-amber-800/40">
-                <th scope="row" className="px-3 py-2 font-medium text-[#f5f5f5]">
-                  <a href="#hkust" className="hover:underline">
-                    HKUST
-                  </a>
-                </th>
-                <td className="px-3 py-2">February 28, 2027</td>
-                <td className="px-3 py-2">Free</td>
-                <td className="px-3 py-2">Hong Kong</td>
-              </tr>
-              <tr className="border-t border-amber-800/40">
-                <th scope="row" className="px-3 py-2 font-medium text-[#f5f5f5]">
-                  <a href="#aiffe" className="hover:underline">
-                    AIFFE
-                  </a>
-                </th>
-                <td className="px-3 py-2">March 19, 2027</td>
-                <td className="px-3 py-2">Not stated</td>
-                <td className="px-3 py-2">Paris</td>
-              </tr>
-              <tr className="border-t border-amber-800/40">
-                <th scope="row" className="px-3 py-2 font-medium text-[#f5f5f5]">
-                  <a href="#runway" className="hover:underline">
-                    Runway
-                  </a>
-                </th>
-                <td className="px-3 py-2">April 5, 2027</td>
-                <td className="px-3 py-2">Free</td>
-                <td className="px-3 py-2">New York, Tokyo, Los Angeles</td>
-              </tr>
-              <tr className="border-t border-amber-800/40">
-                <th scope="row" className="px-3 py-2 font-medium text-[#f5f5f5]">
-                  <a href="#seoul" className="hover:underline">
-                    Seoul
-                  </a>
-                </th>
-                <td className="px-3 py-2">April 30, 2027</td>
-                <td className="px-3 py-2">Not stated</td>
-                <td className="px-3 py-2">Seoul</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
 
-        <section className="space-y-2 rounded-lg border border-amber-400/55 bg-amber-900/35 px-3 py-3">
-          <h3 className="text-base font-semibold text-[#f5f5f5]">
-            Rights and licensing
-          </h3>
+        <Disclosure show="Show the latest AI tools" hide="Hide the latest AI tools">
           <p>
-            Three calls attach conditions that last beyond the competition.
-            Read these before you submit.
+            All five leaders on the{" "}
+            <OutLink href="https://artificialanalysis.ai/video/leaderboard/text-to-video">
+              Artificial Analysis video leaderboard
+            </OutLink>{" "}
+            came out in December 2026. In blind comparisons, viewers most often
+            preferred clips from Kling 4.5 Preview and Muse Video 2, followed
+            by Seedance 2.6, PixVerse V7, and HappyWan.
           </p>
-          <ul className="list-disc space-y-1.5 pl-5 text-[#f5f5f5]">
-            <li>
-              <a href="#omni-tokyo" className="font-semibold hover:underline">
-                OMNI TOKYO
-              </a>
-              . A submission does not include a public screening. That needs
-              separate permission.
-            </li>
-            <li>
-              <a href="#berlin" className="font-semibold hover:underline">
-                Berlin
-              </a>
-              . You keep the copyright. The festival may screen the film and
-              use excerpts for promotion.
-            </li>
-            <li>
-              <a href="#runway" className="font-semibold hover:underline">
-                Runway
-              </a>
-              . You keep ownership, and you grant a perpetual license to show
-              and edit the film, including theatrical and streaming use.
-            </li>
-          </ul>
-        </section>
+          {TOOL_GROUPS.map((group) => (
+            <section key={group.title} className="border-t border-amber-800/40 pt-3">
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-200/85">
+                {group.title}
+              </h3>
+              <ul className="mt-2 space-y-3">
+                {group.tools.map((tool) => (
+                  <li key={tool.name}>
+                    <p>
+                      <strong className={lead}>{tool.name}</strong>
+                      <span className="text-[13px] text-amber-100/70"> · {tool.released}</span>
+                    </p>
+                    <p>
+                      {tool.body} <Sources sources={tool.sources} />
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </Disclosure>
 
-        <section
-          id="omni-tokyo"
-          className="scroll-mt-24 space-y-2 border-t border-amber-800/40 pt-3"
-        >
-          <h3 className="text-base font-semibold text-[#f5f5f5]">
-            1. OMNI TOKYO — Japan
-          </h3>
-          <div className="space-y-0.5">
-            <Fact label="Submission fee">Free</Fact>
-            <Fact label="Deadline">December 31, 2026</Fact>
-            <Fact label="Festival dates">January 16, 2027</Fact>
-            <Fact label="Location">
-              Digital Hollywood University, Ochanomizu, Tokyo
-            </Fact>
+        <Disclosure show="Show AI film festivals for 2027" hide="Hide AI film festivals for 2027">
+          <div className="md:hidden">
+            <p className="rounded-t-lg border border-amber-800/50 bg-amber-900/40 px-3 py-2 font-semibold text-[#f5f5f5]">
+              Deadlines, fees, and locations
+            </p>
+            <ul className="divide-y divide-amber-800/40 overflow-hidden rounded-b-lg border border-t-0 border-amber-800/50">
+              {FESTIVALS.map((f) => (
+                <li key={f.id} className="px-3 py-2">
+                  <div className="flex flex-wrap justify-between gap-x-3">
+                    <a href={`#${f.id}`} className="font-medium text-[#f5f5f5] underline underline-offset-2">
+                      {f.short}
+                    </a>
+                    <span>{f.deadline}</span>
+                  </div>
+                  <p className="text-[13px] text-[#c4c4c4]">
+                    {f.fee === "Not stated" ? "Fee not stated" : f.fee} · {f.where}
+                    {f.deadlineNote && ` · ${f.deadlineNote}`}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
-          <p>
-            OMNI TOKYO is the first Tokyo edition of a festival launched in
-            Australia in 2024.
-          </p>
-          <p>
-            The festival accepts short films and animation running 1–10
-            minutes, including credits, as well as commercials of up to 30
-            seconds. Films must have been completed between December 1, 2025,
-            and January 1, 2027.
-          </p>
-          <p>
-            Generative AI must be used for either image or sound. All
-            generative tools must be disclosed in the submission form or film
-            credits. Live-action footage is permitted, and films already
-            available online or screened at other festivals remain eligible.
-          </p>
-          <p>
-            The deadline is December 31, 2026, at 11:59 p.m. Pacific Time,
-            equivalent to January 1, 2027, at 4:59 p.m. in Tokyo.
-          </p>
-          <p>
-            <span className="font-semibold text-[#f5f5f5]">Kling Award:</span>{" "}
-            Films must be made with Kling’s own service for at least 50% of
-            the film’s body, excluding titles. Entrants must provide a Kling
-            user ID. Only footage generated through the Kling service counts
-            toward this requirement.
-          </p>
-          <p className="font-semibold text-[#f5f5f5]">Awards:</p>
-          <ul className="list-disc space-y-0.5 pl-5">
-            <li>Best Short Film: ¥100,000</li>
-            <li>Best Animation: ¥100,000</li>
-            <li>Best Commercial: ¥50,000</li>
-            <li>Kling Award: ¥50,000</li>
-          </ul>
-          <p>The total prize pool is ¥500,000 or more.</p>
-          <Rights>
-            A submission does not include a public screening. That needs
-            separate permission.
-          </Rights>
-          <p>
-            Submit:{" "}
-            <a
-              href="https://filmfreeway.com/omni-tokyo"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={link}
-            >
-              FilmFreeway
-            </a>
-            <br />
-            Official rules:{" "}
-            <a
-              href="https://www.omnitokyo.com/2027/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={link}
-            >
-              OMNI TOKYO 2027
-            </a>
-          </p>
-        </section>
-
-        <section
-          id="berlin"
-          className="scroll-mt-24 space-y-2 border-t border-amber-800/40 pt-3"
-        >
-          <h3 className="text-base font-semibold text-[#f5f5f5]">
-            2. AI Film Festival Berlin — Germany
-          </h3>
-          <div className="space-y-0.5">
-            <Fact label="Submission fee">
-              $40 (Full AI and Hybrid); $50 (Feature and Vertical)
-            </Fact>
-            <Fact label="Extended deadline">December 31, 2026</Fact>
-            <Fact label="Festival dates">February 16–17, 2027</Fact>
+          <div className="hidden overflow-x-auto rounded-lg border border-amber-800/50 md:block">
+            <table className="w-full border-collapse text-left text-[13px] leading-snug">
+              <caption className="border-b border-amber-800/50 bg-amber-900/40 px-3 py-2 text-left text-sm font-semibold text-[#f5f5f5]">
+                Deadlines, fees, and locations, earliest deadline first
+              </caption>
+              <thead>
+                <tr className="text-amber-100/90">
+                  {["Festival", "Deadline", "Fee", "Location"].map((h) => (
+                    <th key={h} scope="col" className="px-3 py-2 font-semibold">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {FESTIVALS.map((f) => (
+                  <tr key={f.id} className="border-t border-amber-800/40 align-top">
+                    <th scope="row" className="px-3 py-2 font-medium text-[#f5f5f5]">
+                      <a href={`#${f.id}`} className="hover:underline">
+                        {f.short}
+                      </a>
+                    </th>
+                    <td className="px-3 py-2">
+                      <span className="whitespace-nowrap">{f.deadline}</span>
+                      {f.deadlineNote && (
+                        <span className="block text-xs text-amber-100/70">{f.deadlineNote}</span>
+                      )}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-2">{f.fee}</td>
+                    <td className="px-3 py-2">{f.where}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          <p>
-            The second edition of AI Film Festival Berlin welcomes films of any
-            length, provided they were completed after January 1, 2024.
-            Filmmakers from any country may participate.
-          </p>
-          <p>
-            AI involvement can be in the screenplay, visuals, sound, or
-            editing. Films exploring artificial intelligence as a subject are
-            also eligible.
-          </p>
-          <p>
-            Films in languages other than English must include English
-            subtitles.
-          </p>
-          <p>Submissions must include:</p>
-          <ul className="list-disc space-y-0.5 pl-5">
-            <li>A screening link</li>
-            <li>A film synopsis</li>
-            <li>Credits</li>
-            <li>A film still</li>
-          </ul>
-          <p>
-            The submission fee is non-refundable and remains with the festival.
-          </p>
-          <Rights>
-            Filmmakers retain copyright ownership. By entering, they grant the
-            festival permission to screen the film and use excerpts for
-            promotional purposes.
-          </Rights>
-          <p>
-            Submit:{" "}
-            <a
-              href="https://filmfreeway.com/AIBerlin"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={link}
-            >
-              FilmFreeway — AI Film Festival Berlin
-            </a>
-          </p>
-        </section>
 
-        <section
-          id="cannes"
-          className="scroll-mt-24 space-y-2 border-t border-amber-800/40 pt-3"
-        >
-          <h3 className="text-base font-semibold text-[#f5f5f5]">
-            3. World AI Film Festival — Cannes, France
-          </h3>
-          <div className="space-y-0.5">
-            <Fact label="Submission fee">
-              €30 through January 31, 2027; €60 afterward
-            </Fact>
-            <Fact label="Final deadline">
-              February 15, 2027, at 11:59 p.m.
-            </Fact>
-            <Fact label="Festival dates">April 6–7, 2027</Fact>
-            <Fact label="Location">Palais des Festivals, Cannes</Fact>
-          </div>
-          <p>
-            The World AI Film Festival (WAiFF) accepts short films, feature
-            films, and series.
+          <p className="rounded-lg border border-amber-400/55 bg-amber-900/35 px-3 py-2 text-[#f5f5f5]">
+            <span className="font-semibold text-amber-200">Check the rights before you enter. </span>
+            <a href="#chroma" className="font-semibold underline underline-offset-2">Chroma</a> and{" "}
+            <a href="#runway" className="font-semibold underline underline-offset-2">Runway</a> ask
+            for a perpetual license to use your film. Chroma and{" "}
+            <a href="#aiffe" className="font-semibold underline underline-offset-2">AIFFE</a> require
+            a public post, which can conflict with festivals that want an
+            unreleased film, such as{" "}
+            <a href="#ai-for-good" className="font-semibold underline underline-offset-2">AI for Good</a>.
           </p>
-          <p className="font-semibold text-[#f5f5f5]">Eligible formats:</p>
-          <ul className="list-disc space-y-1 pl-5">
-            <li>
-              Short films: 5–15 minutes, with a genuine narrative and a
-              production journal documenting the main AI tools used, where they
-              were applied, and the contribution of human creators.
-            </li>
-            <li>
-              Feature films: Over 30 minutes, completed in 2026 or 2027.
-            </li>
-            <li>
-              Series: At least two episodes, each running 5–30 minutes.
-            </li>
-          </ul>
-          <p>
-            Films must be submitted in HD .mp4 or .mov format, in English or
-            with English subtitles embedded in the picture. Finalists must also
-            provide a French-subtitled version.
-          </p>
-          <p>Each entry requires a film still and director biography.</p>
-          <p>
-            The festival operates national editions for filmmakers in the
-            United States, United Kingdom, China, Japan, South Korea,
-            Argentina, Turkey, Brazil, and the West African countries listed in
-            its official rules. Filmmakers should check the applicable national
-            eligibility requirements before submitting.
-          </p>
-          <p>
-            Official festival page:{" "}
-            <a
-              href="https://worldaifilmfestival.com/cannes-2027/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={link}
-            >
-              WAiFF Cannes 2027
-            </a>
-            <br />
-            Competition rules:{" "}
-            <a
-              href="https://worldaifilmfestival.com/wp-content/uploads/2026/09/WAIFF-Competition-Rules-Edition-2027_LATEST.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={link}
-            >
-              2027 Official Rules (PDF)
-            </a>
-          </p>
-        </section>
 
-        <section
-          id="rain"
-          className="scroll-mt-24 space-y-2 border-t border-amber-800/40 pt-3"
-        >
-          <h3 className="text-base font-semibold text-[#f5f5f5]">
-            4. +RAIN Film Fest — Barcelona, Spain
-          </h3>
-          <div className="space-y-0.5">
-            <Fact label="Deadline">
-              February 15, 2027, at 11:59 p.m. GMT+1
-            </Fact>
-            <Fact label="Festival dates">May 26–28, 2027</Fact>
-            <Fact label="Locations">
-              Universitat Pompeu Fabra and CCCB, Barcelona
-            </Fact>
-          </div>
-          <p>
-            The fifth edition of +RAIN Film Fest focuses on meaningful
-            applications of artificial intelligence in filmmaking.
-          </p>
-          <p>
-            Eligible films must have been completed after January 1, 2025, and
-            include English subtitles. Music videos, teasers, and
-            advertisements are excluded.
-          </p>
-          <p>
-            The call is open internationally to filmmakers aged 18 and older.
-            The published submission rules recommend one film per individual or
-            group.
-          </p>
-          <p>No maximum running time is specified in the published rules.</p>
-          <p>
-            Selection notifications are scheduled to begin on March 22, 2027.
-          </p>
-          <p>
-            Official submission information:{" "}
-            <a
-              href="https://www.upf.edu/web/rainfilmfest"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={link}
+          {FESTIVALS.map((f, i) => (
+            <section
+              key={f.id}
+              id={f.id}
+              className="scroll-mt-24 space-y-2 border-t border-amber-800/40 pt-3"
             >
-              Universitat Pompeu Fabra — +RAIN Film Fest
-            </a>
-          </p>
-        </section>
+              <h3 className="text-base font-semibold leading-snug text-[#f5f5f5]">
+                {i + 1}. {f.name}
+              </h3>
+              <div className="space-y-0.5">
+                {festivalFacts(f).map(([label, value]) => (
+                  <p key={label}>
+                    <span className="font-semibold text-amber-100/90">{label}:</span> {value}
+                  </p>
+                ))}
+              </div>
+              <p>{f.body}</p>
+              {f.rights && (
+                <p className="rounded-lg border border-amber-400/55 bg-amber-900/45 px-3 py-2 text-[#f5f5f5]">
+                  <span className="font-semibold text-amber-200">Rights. </span>
+                  {f.rights}
+                </p>
+              )}
+              <p>
+                <Sources sources={f.sources} />
+              </p>
+            </section>
+          ))}
+        </Disclosure>
 
-        <section
-          id="hkust"
-          className="scroll-mt-24 space-y-2 border-t border-amber-800/40 pt-3"
-        >
-          <h3 className="text-base font-semibold text-[#f5f5f5]">
-            5. HKUST AI Film Festival — Hong Kong
-          </h3>
-          <div className="space-y-0.5">
-            <Fact label="Submission fee">Free</Fact>
-            <Fact label="Deadline">February 28, 2027</Fact>
-            <Fact label="Festival dates">May 22–23, 2027</Fact>
-            <Fact label="Theme">Pulsant</Fact>
-          </div>
-          <p>
-            The third HKUST AI Film Festival welcomes filmmakers from around
-            the world.
-          </p>
-          <p>
-            The main competition accepts horizontal films running more than
-            three minutes, across all genres.
-          </p>
-          <p>
-            A separate student category accepts films longer than one minute.
-            Every member of a participating team must be a student to qualify
-            for this section.
-          </p>
-          <p>
-            The total prize pool is HK$30,000, shared with the festival’s music
-            competition.
-          </p>
-          <p>Selection notifications are scheduled for March 15, 2027.</p>
-          <p>
-            Official call for submissions:{" "}
-            <a
-              href="https://amc.hkust.edu.hk/news/call-submissions-hkust-ai-film-festival-2027-pulsant"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={link}
-            >
-              HKUST AI Film Festival 2027 — Pulsant
-            </a>
-          </p>
-        </section>
-
-        <section
-          id="aiffe"
-          className="scroll-mt-24 space-y-2 border-t border-amber-800/40 pt-3"
-        >
-          <h3 className="text-base font-semibold text-[#f5f5f5]">
-            6. AIFFE — Paris, France
-          </h3>
-          <div className="space-y-0.5">
-            <Fact label="Submissions open">January 7, 2027</Fact>
-            <Fact label="Deadline">
-              March 19, 2027, at 11:59 p.m. Paris time
-            </Fact>
-            <Fact label="Screening">Mid-April 2027, Paris</Fact>
-            <Fact label="Venue">To be announced</Fact>
-          </div>
-          <p>
-            The AI Film Festival Europe (AIFFE) accepts films up to 15 minutes
-            long, with a meaningful connection to Europe, its people, or its
-            cultures.
-          </p>
-          <p>
-            The festival is open to filmmakers worldwide. Artificial
-            intelligence must be the primary filmmaking tool, although
-            live-action footage can be incorporated.
-          </p>
-          <p>
-            Films may be in any language, provided they include English
-            subtitles or an English transcript.
-          </p>
-          <p>
-            An important requirement: films must be published publicly on
-            YouTube with the hashtag #SpecialForLeCinema and a tag for
-            @lecinemafilms. The YouTube link is then submitted through the
-            festival’s application form.
-          </p>
-          <p>
-            Official festival page:{" "}
-            <a
-              href="https://lecinema.xyz/festivals/aiffe/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={link}
-            >
-              AIFFE — Le Cinéma
-            </a>
-          </p>
-        </section>
-
-        <section
-          id="seoul"
-          className="scroll-mt-24 space-y-2 border-t border-amber-800/40 pt-3"
-        >
-          <h3 className="text-base font-semibold text-[#f5f5f5]">
-            7. Seoul International AI Film Festival — South Korea
-          </h3>
-          <div className="space-y-0.5">
-            <Fact label="Final deadline">April 30, 2027</Fact>
-            <Fact label="Festival dates">May 30–31, 2027</Fact>
-            <Fact label="Location">enTravel, Gangnam, Seoul</Fact>
-          </div>
-          <p>
-            The sixth Seoul International AI Film Festival (SIAFF) is accepting
-            submissions through April 30, 2027, with earlier submission rounds also
-            scheduled.
-          </p>
-          <p>
-            One important distinction concerns the selection and screening
-            process: an official selection does not automatically guarantee a
-            physical screening.
-          </p>
-          <p>
-            The awards ceremony doubles as the screening event. Physical
-            screening is reserved for award-winning filmmakers whose directors
-            attend the ceremony. The jury selects 10 films for the in-person
-            screening.
-          </p>
-          <p>
-            Submit:{" "}
-            <a
-              href="https://filmfreeway.com/SEOULINTERNATIONALAIFILMFESTIVAL"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={link}
-            >
-              Seoul International AI Film Festival — FilmFreeway
-            </a>
-          </p>
-        </section>
-
-        <section
-          id="runway"
-          className="scroll-mt-24 space-y-2 border-t border-amber-800/40 pt-3"
-        >
-          <h3 className="text-base font-semibold text-[#f5f5f5]">
-            8. Runway AI Film Festival — United States and Japan
-          </h3>
-          <div className="space-y-0.5">
-            <Fact label="Submission fee">Free</Fact>
-            <Fact label="Deadline">April 5, 2027</Fact>
-            <Fact label="Grand Prix">
-              $50,000 plus 1,000,000 Runway credits
-            </Fact>
-          </div>
-          <p>
-            Runway’s film competition invites filmmakers to create original,
-            AI-generated video stories running 3–10 minutes. Any genre is
-            eligible.
-          </p>
-          <p>
-            The film must use AI-generated video, with the terms referencing
-            tools and capabilities comparable to Gen-4.5, Aleph 2.0, Act-Two,
-            and Gen-4.
-          </p>
-          <p className="font-semibold text-[#f5f5f5]">Festival events:</p>
-          <ul className="list-disc space-y-0.5 pl-5">
-            <li>New York: June 10, 2027</li>
-            <li>Tokyo: July 2, 2027</li>
-            <li>Los Angeles: Date to be announced</li>
-          </ul>
-          <p>
-            Films can be uploaded directly through a Runway account or
-            submitted using a YouTube or Vimeo link. Entrants must also provide
-            a short description of the AI techniques used.
-          </p>
-          <p>
-            The competition homepage lists the deadline as April 5, 2027, at
-            noon Eastern Time. The film terms close the form at 11:59:59 a.m.
-            Eastern Time on April 5, 2027. The earlier time is the safer
-            deadline to follow.
-          </p>
-          <p>
-            Entrants must be at least 18 or meet the higher local age of
-            majority, where applicable. Teams must submit through a single
-            designated captain.
-          </p>
-          <Rights>
-            Filmmakers retain ownership and grant Runway a perpetual license to
-            display and edit submitted films, including for theatrical and
-            streaming use. Submitted entries must remain in the form in which
-            they were originally entered.
-          </Rights>
-          <p>
-            The Grand Prix winner is expected to be announced on or around
-            April 30, 2027.
-          </p>
-          <p>
-            Festival website:{" "}
-            <a
-              href="https://aif.runway.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={link}
-            >
-              Runway AI Film Festival
-            </a>
-            <br />
-            Official film terms:{" "}
-            <a
-              href="https://aif.runway.com/terms-film"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={link}
-            >
-              Competition Terms and Conditions
-            </a>
-          </p>
-        </section>
-
-        <p className="border-t border-amber-800/40 pt-3 text-[13px] leading-relaxed text-[#c4c4c4]">
-          <span className="font-semibold text-amber-100/90">
-            Editorial note:
-          </span>{" "}
-          Submission fees, deadlines, eligibility, and rights conditions are
-          based on the information published by the organizers as of December
-          15, 2026. Always consult the official festival rules and submission
-          form for the latest requirements before submitting a film.
+        <p className="text-[13px] leading-relaxed text-[#c4c4c4]">
+          Checked against official sources on {CATALOG_AS_OF_LABEL}. Features,
+          access, and festival rules can change, so review the original pages
+          before you subscribe or submit.
         </p>
-          </div>
-        </details>
       </div>
     </aside>
   );

@@ -650,6 +650,9 @@ useEffect(() => {
 
 // Load My Kit from localStorage when the app starts. `/` always opens on the
 // landing page — do not restore lastStep (same URL was showing role/tools).
+// State (not a ref) so saving waits for the render that holds the loaded kit.
+const [kitLoaded, setKitLoaded] = useState(false);
+
 useEffect(() => {
   const savedKit = localStorage.getItem("myKit");
   if (savedKit) {
@@ -662,11 +665,13 @@ useEffect(() => {
       console.error("Failed to load My Kit from localStorage");
     }
   }
+  setKitLoaded(true);
 }, []);
 
 useEffect(() => {
+  if (!kitLoaded) return;
   localStorage.setItem("myKit", JSON.stringify(myKit));
-}, [myKit]);
+}, [kitLoaded, myKit]);
 
   const roleFilterRootRef = useRef<HTMLDivElement>(null);
   const budgetFilterRootRef = useRef<HTMLDivElement>(null);

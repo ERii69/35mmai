@@ -57,4 +57,13 @@ for (const tool of allTools) {
   assert.equal(parseCatalogPathname(catalogToolPath(tool))?.toolSlug, slug);
 }
 
+assert.equal(getToolBySlug("seedance-2-5")?.name, "Seedance 2.6");
+assert.equal(getToolBySlug("world-labs-marble")?.name, "World Labs Atlas");
+assert.equal(getToolBySlug("topaz-video-ai")?.name, "Topaz Video");
+assert.equal(getToolBySlug("light-depth-luminar-neo")?.name, "Light Depth (Luminar)");
+assert.equal(getToolBySlug("envato-elements")?.name, "Envato");
+assert.equal(getToolBySlug("massif-network")?.name, "Massif");
+assert.equal(getToolBySlug("utopai-x")?.name, "Utopai X 1.1");
+assert.equal(getToolBySlug("mirelo-sfx-2-0")?.name, "Mirelo SFX 2.1");
+
 console.log(`catalog-routes smoke: ${allTools.length} unique tool slugs, paths ok`);

@@ -76,6 +76,14 @@ const TOOL_SLUG_ALIASES: Record<string, string> = {
   ideogram: "ideogram-4-6",
   "ideogram-4-5": "ideogram-4-6",
   "superscout-ai": "superscout-pro",
+  "seedance-2-5": "seedance-2-6",
+  "world-labs-marble": "world-labs-atlas",
+  "topaz-video-ai": "topaz-video",
+  "light-depth-luminar-neo": "light-depth-luminar",
+  "envato-elements": "envato",
+  "massif-network": "massif",
+  "utopai-x": "utopai-x-1-1",
+  "mirelo-sfx-2-0": "mirelo-sfx-2-1",
 };
 
 export function getToolSlug(tool: Pick<Tool, "rank" | "name">): string {
